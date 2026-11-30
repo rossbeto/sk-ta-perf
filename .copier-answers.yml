@@ -1,0 +1,15 @@
+# Changes here will be overwritten by Copier; never edit this file by hand (use `sk update`).
+_commit: 9c4d2d9
+_src_path: /home/administrator/Documents/code/prj_skeleton
+author: the sk-ta-perf authors
+description: 'sk-ta-perf: generated from the skeletons catalog'
+licence: MIT
+package_name: sk_ta_perf
+perf_tool: both
+port_base: 14000
+project_name: sk-ta-perf
+project_slug: sk-ta-perf
+python_version: '3.14'
+target_url: http://127.0.0.1:14100
+template: ta-perf
+

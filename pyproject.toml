@@ -1,0 +1,40 @@
+[project]
+name = "sk-ta-perf"
+version = "0.1.0"
+description = "sk-ta-perf: generated from the skeletons catalog"
+requires-python = ">=3.13"
+dependencies = [
+  "pydantic>=2.14",
+  "locust>=2.47",
+]
+
+[dependency-groups]
+dev = ["mypy>=2.4", "pytest>=9.2", "pytest-timeout>=2.4", "ruff>=0.17"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sk_ta_perf"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"locust/**" = ["S311"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+timeout = 60
